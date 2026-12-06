@@ -49,6 +49,7 @@ p{margin:0}a{color:inherit}
   <a class="logo" href="#home"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="7" fill="#ff8a5c"/><ellipse cx="15" cy="15" rx="13.5" ry="5" fill="none" stroke="#9fd0ff" stroke-width="2" transform="rotate(-20 15 15)"/></svg><span data-fr="Space Explorer pour l'école">Space Explorer for Schools</span></a>
   <nav class="nav" aria-label="Main">
    <a href="#teachers" data-fr="Enseignants">For teachers</a>
+   <a href="guide.html" data-fr="Guide">Guide</a>
    <a href="#pupils" data-fr="Élèves">For pupils</a>
    <a href="#lessons" data-fr="Séquences">Lesson packs</a>
    <a href="#pricing" data-fr="Tarifs">Pricing</a>
@@ -68,6 +69,10 @@ p{margin:0}a{color:inherit}
 .lead p{font-size:19px;color:#d9d5ff;max-width:46ch}
 .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
 .hero .ghost{color:var(--star)}
+.scene .btn.pdf{position:absolute;top:-22px;right:max(5vw,16px);z-index:2}
+@media(max-width:700px){.scene .btn.pdf{top:0;right:auto;left:max(5vw,16px);min-height:44px;font-size:16px;padding:0 18px}}
+.btn.pdf{background:var(--sky);color:#14123a;box-shadow:0 5px 0 #4f8fd0}.btn.pdf:hover{transform:translateY(-2px)}
+.guide-link{display:block;margin-top:12px;font-size:15px;color:#cfcaf7}
 .scene{position:relative;height:clamp(330px,44vw,560px);margin-inline:calc(-1*max(5vw,16px))}
 .scene svg{position:absolute;top:0;left:0;right:0;bottom:84px;width:100%;height:calc(100% - 84px)}
 .scene .planet{cursor:pointer}
@@ -89,6 +94,7 @@ p{margin:0}a{color:inherit}
      <a class="btn main" href="#contact" data-fr="Commencer gratuitement">Start free as a teacher</a>
      <a class="btn ghost" href="https://midnightsatellite.github.io/space/" data-fr="Essayer l'explorateur">Try the explorer</a>
     </div>
+    <a class="guide-link" href="guide.html" data-fr="Ou lire le guide en ligne (2 minutes) →">Or read the 2-minute guide online →</a>
    </div>
   </div>
   <div class="scene">
@@ -103,7 +109,7 @@ p{margin:0}a{color:inherit}
     <circle cx="560" cy="235" r="120" fill="url(#glow)"/>
     <circle cx="560" cy="235" r="34" fill="url(#sunG)"/>
     <g id="planets"></g>
-    <g transform="translate(1060 70)"><g class="astro">
+    <g transform="translate(1060 150)"><g class="astro">
      <ellipse cx="0" cy="98" rx="30" ry="6" fill="#000" opacity=".25"/>
      <rect x="-30" y="34" width="60" height="50" rx="16" fill="#eef0fb"/>
      <rect x="-34" y="40" width="10" height="34" rx="5" fill="#c9cde6"/>
@@ -121,6 +127,7 @@ p{margin:0}a{color:inherit}
      <circle cx="0" cy="-26" r="4" fill="#ff5d6c"/>
     </g></g>
    </svg>
+   <a class="btn pdf" href="teacher-guide.pdf" download data-fr="⬇ Guide enseignant (PDF)">⬇ Teacher guide (PDF)</a>
    <a class="pill" href="https://midnightsatellite.github.io/space/"><span class="st"><span class="dot"></span><span data-fr="Les planètes bougent">The planets are moving</span></span><b data-fr="Touchez une planète pour y aller">Tap a planet to fly there</b></a>
   </div>
   </div>
