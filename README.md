@@ -28,7 +28,7 @@ midnightsatellite.hello@gmail.com
 
 ## Trade mark
 
-Midnight Satellite™ is a trade mark (UK application UK00004485517). Please do not use the name or logo without permission.
+Please do not use the Midnight Satellite™ name or logo without permission.
 
 ## Repository
 
