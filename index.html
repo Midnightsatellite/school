@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Space Explorer for Schools</title>
+<meta name="description" content="Teach the Solar System in one lesson. A 3D space explorer for the classroom, with ready lesson packs, class accounts and Planet Passport quizzes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a school product for teachers, warm enough for kids
+   IDEA a classroom planetarium: the interactive whiteboard at the front of the room
+   PICTURE a whiteboard on its stand showing the Solar System in motion, with a Planet Passport card
+   COLOUR night violet ground, coral sun accent, sky blue support; paper-white reading bands
+   TYPE Fredoka for titles, Nunito Sans for text
+   LAYOUT laptop: title band over a wide board scene; phone: title, board, buttons */
+:root{color-scheme:light dark;--night:#15123d;--night2:#221e5c;--sky:#9fd0ff;--sun:#ff8a5c;--sun2:#ffc65c;--star:#f4f1ff;--bg:light-dark(#ffffff,#0f0d2c);--ink:light-dark(#191736,#eeeaff);--soft:light-dark(#f1efff,#1b1846);--line:light-dark(#dcd8f2,#34307a);--mute:light-dark(#55527a,#b9b4e0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,"Nunito Sans",sans-serif;font-weight:600;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,44px)}h3{font-size:22px}
+p{margin:0}a{color:inherit}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;font:600 17px Fredoka,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer}
+.btn.main{background:var(--sun);color:#1d0f08}.btn.main:hover{background:var(--sun2)}
+.btn.ghost{border-color:currentColor;background:transparent}
+:focus-visible{outline:3px solid var(--sun2);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--night);color:var(--star);padding:10px max(5vw,16px)}
+.top .wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font:600 20px Fredoka,sans-serif;text-decoration:none;margin-right:auto}
+.nav{display:flex;gap:4px 18px;flex-wrap:wrap}.nav a{text-decoration:none;opacity:.85;padding:6px 0}.nav a:hover{opacity:1;text-decoration:underline}
+.lang{display:flex;border:1.5px solid #5d58b0;border-radius:999px;overflow:hidden}
+.lang button{background:none;color:var(--star);border:0;font:700 14px "Nunito Sans";padding:8px 12px;min-height:40px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--sky);color:var(--night)}
+@media(max-width:820px){.nav{order:3;width:100%;font-size:15px}}
+</style>
+<header class="top">
+ <div class="wrap">
+  <a class="logo" href="#home"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="7" fill="#ff8a5c"/><ellipse cx="15" cy="15" rx="13.5" ry="5" fill="none" stroke="#9fd0ff" stroke-width="2" transform="rotate(-20 15 15)"/></svg><span data-fr="Space Explorer pour l'école">Space Explorer for Schools</span></a>
+  <nav class="nav" aria-label="Main">
+   <a href="#teachers" data-fr="Enseignants">For teachers</a>
+   <a href="#lessons" data-fr="Séquences">Lesson packs</a>
+   <a href="#pricing" data-fr="Tarifs">Pricing</a>
+   <a href="#bespoke" data-fr="Sur mesure">Bespoke</a>
+   <a href="#schools" data-fr="Établissements">For schools</a>
+   <a href="#contact" data-fr="Contact">Contact</a>
+  </nav>
+  <div class="lang" role="group" aria-label="Language"><button id="l-en" aria-pressed="true">EN</button><button id="l-fr" aria-pressed="false">FR</button></div>
+ </div>
+</header>
+
+<style>
+.hero{background:var(--night);color:var(--star);padding-bottom:0;position:relative;overflow:hidden}
+.hero .wrap{display:grid;gap:28px}
+.hero h1{font-size:clamp(38px,5.6vw,64px);max-width:15ch}
+.lead{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px 48px;align-items:end}
+.lead p{font-size:19px;color:#d9d5ff;max-width:46ch}
+.acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.hero .ghost{color:var(--star)}
+.scene{position:relative;height:clamp(300px,40vw,470px)}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.orb{transform-box:view-box;animation:spin linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:700px){.lead{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band hero" id="home">
+ <div class="wrap">
+  <div class="lead">
+   <h1 data-fr="Enseignez le Système solaire en une séance">Teach the Solar System in one lesson</h1>
+   <div>
+    <p data-fr="Un explorateur spatial en 3D pour le tableau interactif, avec des séquences prêtes à l'emploi, des comptes classe et des quiz Passeport des planètes. Rien à installer : il s'ouvre dans le navigateur.">A 3D space explorer for the classroom whiteboard, with ready lesson packs, class accounts and Planet Passport quizzes. Nothing to install: it opens in the browser.</p>
+    <div class="acts">
+     <a class="btn main" href="#contact" data-fr="Commencer gratuitement">Start free as a teacher</a>
+     <a class="btn ghost" href="https://midnightsatellite.github.io/space/" data-fr="Essayer l'explorateur">Try the explorer</a>
+    </div>
+   </div>
+  </div>
+  <div class="scene" role="img" aria-label="A classroom whiteboard showing planets orbiting the Sun, next to a Planet Passport card with stamps">
+   <svg viewBox="0 0 1200 470" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+     <radialGradient id="sunG" cx=".4" cy=".4"><stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#ff8a5c"/></radialGradient>
+     <linearGradient id="scr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b0a26"/><stop offset="1" stop-color="#1c1856"/></linearGradient>
+     <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2570"/><stop offset="1" stop-color="#1d1a52"/></linearGradient>
+     <clipPath id="screenClip"><rect x="250" y="34" width="700" height="356" rx="10"/></clipPath>
+    </defs>
+    <rect y="420" width="1200" height="50" fill="url(#floor)"/>
+    <g id="stars" fill="#f4f1ff"></g>
+    <!-- stand -->
+    <rect x="585" y="398" width="30" height="40" fill="#3a3590"/>
+    <rect x="500" y="432" width="200" height="12" rx="6" fill="#3a3590"/>
+    <ellipse cx="600" cy="452" rx="150" ry="9" fill="#100e33" opacity=".6"/>
+    <!-- board -->
+    <rect x="236" y="20" width="728" height="384" rx="18" fill="#cfd3ea"/>
+    <rect x="236" y="20" width="728" height="8" rx="4" fill="#ffffff" opacity=".6"/>
+    <rect x="250" y="34" width="700" height="356" rx="10" fill="url(#scr)"/>
+    <g clip-path="url(#screenClip)">
+     <g id="tiny" fill="#ffffff" opacity=".7"></g>
+     <g fill="none" stroke="#4b47a3" stroke-width="1.5">
+      <circle cx="600" cy="212" r="62"/><circle cx="600" cy="212" r="98"/><circle cx="600" cy="212" r="136"/><circle cx="600" cy="212" r="176"/><circle cx="600" cy="212" r="240"/>
+     </g>
+     <circle cx="600" cy="212" r="34" fill="url(#sunG)"/>
+     <circle cx="600" cy="212" r="46" fill="#ff8a5c" opacity=".15"/>
+     <g class="orb" style="transform-origin:600px 212px;animation-duration:9s"><circle cx="662" cy="212" r="7" fill="#b9b2a6"/></g>
+     <g class="orb" style="transform-origin:600px 212px;animation-duration:16s"><circle cx="600" cy="114" r="11" fill="#f2c98a"/></g>
+     <g class="orb" style="transform-origin:600px 212px;animation-duration:24s"><circle cx="464" cy="212" r="12" fill="#4aa3ff"/><path d="M458 206a8 8 0 0 1 10 2l-4 5z" fill="#4fd18b"/><circle cx="446" cy="200" r="3.5" fill="#d8d8e0"/></g>
+     <g class="orb" style="transform-origin:600px 212px;animation-duration:38s"><circle cx="600" cy="388" r="9" fill="#e5674a"/></g>
+     <g class="orb" style="transform-origin:600px 212px;animation-duration:70s"><circle cx="840" cy="212" r="22" fill="#e9b07a"/><path d="M820 206h40M822 216h36" stroke="#c98a55" stroke-width="3"/></g>
+     <!-- on-screen UI -->
+     <rect x="266" y="48" width="150" height="34" rx="17" fill="#ffffff" opacity=".12"/>
+     <circle cx="285" cy="65" r="7" fill="#9fd0ff"/>
+     <rect x="298" y="60" width="100" height="10" rx="5" fill="#ffffff" opacity=".5"/>
+     <rect x="826" y="342" width="110" height="34" rx="17" fill="#ff8a5c"/>
+     <rect x="846" y="354" width="70" height="10" rx="5" fill="#1d0f08" opacity=".6"/>
+    </g>
+    <!-- passport card -->
+    <g transform="rotate(6 1050 270)">
+     <rect x="972" y="150" width="170" height="236" rx="14" fill="#100e33" opacity=".45" transform="translate(8 10)"/>
+     <rect x="972" y="150" width="170" height="236" rx="14" fill="#ff8a5c"/>
+     <rect x="972" y="150" width="170" height="54" rx="14" fill="#e36e44"/>
+     <rect x="992" y="170" width="96" height="12" rx="6" fill="#fff3ea"/>
+     <g fill="none" stroke="#fff3ea" stroke-width="3">
+      <circle cx="1018" cy="240" r="22"/><circle cx="1096" cy="240" r="22"/><circle cx="1018" cy="306" r="22"/><circle cx="1096" cy="306" r="22" stroke-dasharray="6 6" opacity=".6"/>
+     </g>
+     <circle cx="1018" cy="240" r="11" fill="#4aa3ff"/><circle cx="1096" cy="240" r="11" fill="#e5674a"/><circle cx="1018" cy="306" r="11" fill="#e9b07a"/>
+     <rect x="992" y="350" width="70" height="10" rx="5" fill="#fff3ea" opacity=".8"/>
+    </g>
+    <!-- pupil desks -->
+    <g fill="#3a3590"><rect x="40" y="370" width="150" height="16" rx="6"/><rect x="58" y="386" width="10" height="40"/><rect x="162" y="386" width="10" height="40"/></g>
+    <g fill="#ffc65c"><rect x="70" y="342" width="56" height="28" rx="6"/></g>
+    <circle cx="98" cy="300" r="22" fill="#8a6bd8"/><rect x="76" y="320" width="44" height="22" rx="10" fill="#8a6bd8"/>
+   </svg>
+  </div>
+ </div>
+</section>
+
+<style>
+.facts{background:var(--sky);color:#14123a;padding-block:22px}
+.facts .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:12px 32px}
+.facts b{display:block;font:600 22px Fredoka,sans-serif}
+</style>
+<section class="band facts" aria-label="Key facts">
+ <div class="wrap">
+  <p><b data-fr="Ages 7 à 14">Ages 7 to 14</b><span data-fr="Cycles 2 à 4, KS2 et KS3">KS2 and KS3 Earth and space</span></p>
+  <p><b data-fr="Aucune installation">No install</b><span data-fr="Chromebooks, tablettes, TBI">Chromebooks, tablets, whiteboards</span></p>
+  <p><b data-fr="Anglais et français">English and French</b><span data-fr="Changez de langue en un clic">Switch language in one tap</span></p>
+  <p><b data-fr="Sans publicité">No ads, no pupil emails</b><span data-fr="Pseudo + code de classe">Nickname + class code only</span></p>
+ </div>
+</section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:32px;counter-reset:s}
+.step{background:var(--soft);border-radius:18px;padding:22px}
+.step svg{width:64px;height:64px;margin-bottom:12px}
+.step p{color:var(--mute);margin-top:8px}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 48px;align-items:end}
+.intro p{color:var(--mute)}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.steps,.intro{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="teachers">
+ <div class="wrap">
+  <div class="intro">
+   <h2 data-fr="Une séance clé en main, du tableau au quiz">How a lesson runs, from whiteboard to quiz</h2>
+   <p data-fr="Chaque séquence suit le même déroulé, pour que vous passiez du temps à enseigner, pas à préparer.">Every pack follows the same four steps, so you spend the lesson teaching rather than setting up.</p>
+  </div>
+  <div class="steps">
+   <div class="step"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="10" width="52" height="34" rx="6" fill="#15123d"/><circle cx="32" cy="27" r="8" fill="#ff8a5c"/><rect x="29" y="44" width="6" height="10" fill="#9fd0ff"/></svg><h3 data-fr="1. Projetez">1. Open on the board</h3><p data-fr="Le mode classe affiche l'explorateur 3D en plein écran, avec de grands boutons.">Classroom mode puts the 3D explorer full screen with big, touch-friendly buttons.</p></div>
+   <div class="step"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="16" cy="32" r="8" fill="#4aa3ff"/><circle cx="34" cy="32" r="6" fill="#e5674a"/><circle cx="52" cy="32" r="10" fill="#e9b07a"/><path d="M8 48h48" stroke="#9fd0ff" stroke-width="4" stroke-linecap="round"/></svg><h3 data-fr="2. Guidez la visite">2. Lead the tour</h3><p data-fr="La visite guidée passe de planète en planète avec une question à poser à chaque étape.">The teacher tour steps planet by planet, with a question to ask the class at each stop.</p></div>
+   <div class="step"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="6" width="40" height="52" rx="6" fill="#ff8a5c"/><circle cx="25" cy="26" r="7" fill="none" stroke="#fff" stroke-width="3"/><circle cx="40" cy="42" r="7" fill="none" stroke="#fff" stroke-width="3"/></svg><h3 data-fr="3. Passeport des planètes">3. Planet Passport</h3><p data-fr="Les élèves répondent au quiz et gagnent un tampon par planète.">Pupils answer a short quiz on their device and earn a stamp for each planet.</p></div>
+   <div class="step"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="36" width="10" height="18" rx="3" fill="#9fd0ff"/><rect x="27" y="24" width="10" height="30" rx="3" fill="#9fd0ff"/><rect x="44" y="12" width="10" height="42" rx="3" fill="#ff8a5c"/></svg><h3 data-fr="4. Suivez les progrès">4. See progress</h3><p data-fr="Votre tableau de bord montre qui a terminé et où la classe hésite.">Your class view shows who finished and which questions the class found hard.</p></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.dark{background:var(--night);color:var(--star)}
+.packs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:32px}
+.pack{background:var(--night2);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.pack svg{display:block;width:100%;height:130px}
+.pack div{padding:18px 20px 22px;display:grid;gap:8px}
+.pack p{color:#cfcaf7}
+.tag{justify-self:start;font-size:14px;font-weight:700;background:#33307a;border-radius:999px;padding:3px 10px}
+.tag.free{background:var(--sun);color:#1d0f08}
+.dark .intro p{color:#cfcaf7}
+@media(max-width:1000px){.packs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.packs{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band dark" id="lessons">
+ <div class="wrap">
+  <div class="intro">
+   <h2 data-fr="Quatre séquences, prêtes pour lundi">Four lesson packs, ready for Monday</h2>
+   <p data-fr="Chaque séquence contient une fiche de préparation, des diapositives, une fiche élève et un quiz Passeport, en anglais et en français.">Each pack has a lesson plan, slides, a pupil worksheet and a Planet Passport quiz, in English and French.</p>
+  </div>
+  <div class="packs">
+   <article class="pack"><svg viewBox="0 0 300 130" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="130" fill="#0b0a26"/><circle cx="60" cy="65" r="26" fill="#ff8a5c"/><circle cx="130" cy="65" r="8" fill="#4aa3ff"/><circle cx="175" cy="65" r="6" fill="#e5674a"/><circle cx="235" cy="65" r="18" fill="#e9b07a"/></svg><div><span class="tag free" data-fr="Exemple gratuit">Free sample</span><h3 data-fr="Le Système solaire">The Solar System</h3><p data-fr="Ordre et taille des planètes, ce qu'est une orbite.">Planet order and size, and what an orbit is.</p></div></article>
+   <article class="pack"><svg viewBox="0 0 300 130" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="130" fill="#0b0a26"/><circle cx="50" cy="65" r="20" fill="#e8e6f5"/><path d="M110 45a20 20 0 0 1 0 40a14 20 0 0 0 0-40z" fill="#e8e6f5"/><path d="M150 45a20 20 0 0 1 0 40z" fill="#e8e6f5"/><circle cx="230" cy="65" r="20" fill="none" stroke="#e8e6f5" stroke-width="3"/></svg><div><span class="tag">Classroom</span><h3 data-fr="Les phases de la Lune">Moon phases</h3><p data-fr="Pourquoi la forme de la Lune change sur un mois.">Why the Moon's shape changes over a month.</p></div></article>
+   <article class="pack"><svg viewBox="0 0 300 130" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="150" height="130" fill="#9fd0ff"/><rect x="150" width="150" height="130" fill="#0b0a26"/><circle cx="150" cy="65" r="34" fill="#4aa3ff"/><path d="M150 31a34 34 0 0 1 0 68z" fill="#1c3f7a"/><circle cx="50" cy="40" r="16" fill="#ffc65c"/></svg><div><span class="tag">Classroom</span><h3 data-fr="Le jour et la nuit">Day and night</h3><p data-fr="La rotation de la Terre, les fuseaux horaires.">Earth's spin, sunrise and time zones.</p></div></article>
+   <article class="pack"><svg viewBox="0 0 300 130" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="130" fill="#0b0a26"/><ellipse cx="150" cy="65" rx="110" ry="30" fill="#8a6bd8" opacity=".35" transform="rotate(-12 150 65)"/><ellipse cx="150" cy="65" rx="60" ry="14" fill="#c9b8ff" opacity=".6" transform="rotate(-12 150 65)"/><circle cx="150" cy="65" r="9" fill="#fff6d8"/></svg><div><span class="tag">Classroom</span><h3 data-fr="Étoiles et galaxies">Stars and galaxies</h3><p data-fr="La Voie lactée, la lumière et les distances.">The Milky Way, starlight and huge distances.</p></div></article>
+  </div>
+ </div>
+</section>
+
+<style>
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:32px}
+.tier{border:2px solid var(--line);border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:14px}
+.tier.pick{border-color:var(--sun);background:color-mix(in srgb,var(--sun) 8%,var(--bg))}
+.price{font:600 44px Fredoka,sans-serif;white-space:nowrap}.price small{font:400 16px "Nunito Sans";color:var(--mute)}
+.tier ul{margin:0;padding-left:20px;color:var(--mute);flex:1}.tier li{margin:4px 0}
+.note{color:var(--mute);font-size:14px;margin-top:18px}
+.pilot{margin-top:22px;background:var(--soft);border-radius:18px;padding:20px 24px;display:flex;gap:12px 24px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+@media(max-width:860px){.tiers{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="pricing">
+ <div class="wrap">
+  <div class="intro">
+   <h2 data-fr="Gratuit pour commencer, licence annuelle pour l'école">Free to start, a yearly licence for the school</h2>
+   <p data-fr="Les licences suivent l'année scolaire, de septembre à août. Paiement par carte ou sur facture.">Licences follow the school year, September to August, pro-rated mid-year. Pay by card or by invoice and purchase order.</p>
+  </div>
+  <div class="tiers">
+   <div class="tier"><h3 data-fr="Enseignant gratuit">Free Teacher</h3><div class="price">£0</div><ul><li data-fr="Mode classe">Classroom mode</li><li data-fr="1 séquence">1 lesson pack</li><li data-fr="1 classe jusqu'à 35 élèves">1 class of up to 35 pupils</li></ul><a class="btn ghost" href="#contact" data-fr="Commencer">Start free</a></div>
+   <div class="tier pick"><h3 data-fr="Classe">Classroom</h3><div class="price">£49 <small data-fr="/ an">/ year</small></div><ul><li data-fr="Toutes les séquences">All lesson packs</li><li data-fr="Classes illimitées">Unlimited classes</li><li data-fr="Suivi des progrès">Class progress view</li><li data-fr="Quêtes hebdomadaires">Weekly class quests</li></ul><a class="btn main" href="#contact" data-fr="Choisir Classe">Choose Classroom</a></div>
+   <div class="tier"><h3 data-fr="École">School</h3><div class="price">£199 <small data-fr="/ an">/ year</small></div><ul><li data-fr="Tous les enseignants">Every teacher in the school</li><li data-fr="Tableau de bord admin">Admin dashboard</li><li data-fr="Facture et bon de commande">Invoice and purchase order</li><li data-fr="Support prioritaire">Priority support</li></ul><a class="btn ghost" href="#contact" data-fr="Demander un devis">Request a quote</a></div>
+  </div>
+  <div class="pilot"><p><b data-fr="Devenez école pilote.">Become a pilot school.</b> <span data-fr="Les 10 premières écoles ont la licence École gratuite pendant un trimestre, en échange de leurs retours.">The first 10 schools get the School licence free for one term, in exchange for feedback.</span></p><a class="btn main" href="#contact" data-fr="Postuler">Apply to pilot</a></div>
+  <p class="note" data-fr="Aperçu : prix proposés, pas encore définitifs.">Preview: proposed prices, not final.</p>
+ </div>
+</section>
+
+<style>
+.bes{background:var(--sky);color:#14123a}
+.bes .intro p{color:#2c2a5a}
+.bgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:32px}
+.bcard{background:#ffffff;border-radius:18px;padding:22px;display:grid;gap:8px;align-content:start}
+.bcard svg{width:56px;height:56px}
+.bcard p{color:#45426e}
+.flow{margin-top:22px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;background:#ffffff;border-radius:18px;padding:20px 24px}
+.flow ol{margin:0;padding-left:20px;display:flex;flex-wrap:wrap;gap:6px 32px;color:#45426e}
+@media(max-width:860px){.bgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band bes" id="bespoke">
+ <div class="wrap">
+  <div class="intro">
+   <h2 data-fr="Sur mesure pour votre école">Made to measure for your school</h2>
+   <p data-fr="Besoin d'autre chose que nos séquences ? Nous créons des ressources, un design et des fonctionnalités adaptés à vos besoins.">Need more than the ready-made packs? We develop resources, design and features tailored to your school's requirements.</p>
+  </div>
+  <div class="bgrid">
+   <div class="bcard"><svg viewBox="0 0 56 56" aria-hidden="true"><rect x="10" y="6" width="36" height="44" rx="6" fill="#15123d"/><rect x="17" y="16" width="22" height="4" rx="2" fill="#9fd0ff"/><rect x="17" y="25" width="16" height="4" rx="2" fill="#9fd0ff"/><circle cx="36" cy="38" r="6" fill="#ff8a5c"/></svg><h3 data-fr="Ressources sur mesure">Custom resources</h3><p data-fr="Séquences, fiches, quiz et quêtes écrits pour votre programme, vos thèmes, vos niveaux ou votre langue.">Lesson packs, worksheets, quizzes and quests written for your curriculum, topics, year groups or language.</p></div>
+   <div class="bcard"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="22" fill="#15123d"/><circle cx="20" cy="22" r="5" fill="#ff8a5c"/><circle cx="34" cy="20" r="5" fill="#ffc65c"/><circle cx="38" cy="33" r="5" fill="#9fd0ff"/><circle cx="24" cy="36" r="5" fill="#8a6bd8"/></svg><h3 data-fr="Design à vos couleurs">Your school's design</h3><p data-fr="L'explorateur et les ressources aux couleurs et au logo de l'école, ou un thème pour une semaine des sciences.">The explorer and resources in your colours and logo, or a themed space for a science week or open day.</p></div>
+   <div class="bcard"><svg viewBox="0 0 56 56" aria-hidden="true"><rect x="6" y="12" width="44" height="30" rx="6" fill="#15123d"/><path d="M20 22l-6 5 6 5M36 22l6 5-6 5" fill="none" stroke="#9fd0ff" stroke-width="3" stroke-linecap="round"/><rect x="20" y="44" width="16" height="4" rx="2" fill="#ff8a5c"/></svg><h3 data-fr="Vos exigences">Your requirements</h3><p data-fr="Fonctionnalités supplémentaires, accessibilité, intégration à vos appareils ou à votre ENT, et formation des enseignants.">Extra features, accessibility needs, links to your devices or learning platform, and teacher training.</p></div>
+  </div>
+  <div class="flow">
+   <ol><li data-fr="Appel de cadrage">Scoping call</li><li data-fr="Devis écrit et date de livraison">Written quote and delivery date</li><li data-fr="Relecture, puis livraison">Review, then hand-over</li></ol>
+   <a class="btn main" href="#contact" data-fr="Parler de votre projet">Talk about your project</a>
+  </div>
+ </div>
+</section>
+
+<style>
+.trust{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 56px}
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.checks li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px}
+.checks svg{width:28px;height:28px}
+.checks b{display:block}
+.checks span{color:#cfcaf7}
+.trust .side{display:grid;gap:16px;align-content:start}
+.trust .side p{color:#cfcaf7}
+@media(max-width:760px){.trust{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band dark" id="schools">
+ <div class="wrap trust">
+  <div class="side">
+   <h2 data-fr="Conçu pour passer la validation de votre DPO">Built to pass your data protection check</h2>
+   <p data-fr="Les écoles doivent vérifier tout outil numérique avant de l'adopter. Voici ce que nous conservons, et ce que nous ne conservons jamais.">Schools must check any edtech before pupils use it. Here is what we keep, and what we never collect.</p>
+   <p data-fr="Sur demande : avis de confidentialité, modèle d'accord de traitement des données et résumé d'AIPD.">On request: privacy notice, data processing agreement template and a DPIA summary for your records.</p>
+  </div>
+  <ul class="checks">
+   <li><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="#9fd0ff"/><path d="M8 14l4 4 8-8" fill="none" stroke="#15123d" stroke-width="3"/></svg><div><b data-fr="Le minimum de données">The minimum of data</b><span data-fr="Les élèves utilisent un pseudo et un code de classe. Pas d'e-mail, de nom de famille ni de photo.">Pupils use a nickname and class code. No email, surname or photo.</span></div></li>
+   <li><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="#9fd0ff"/><path d="M8 14l4 4 8-8" fill="none" stroke="#15123d" stroke-width="3"/></svg><div><b data-fr="Privé par défaut">Private by default</b><span data-fr="Pas de publicité, pas de profils publics, pas de messagerie entre élèves.">No ads, no public profiles, no pupil-to-pupil chat.</span></div></li>
+   <li><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="#9fd0ff"/><path d="M8 14l4 4 8-8" fill="none" stroke="#15123d" stroke-width="3"/></svg><div><b data-fr="Hébergé en Europe">Stored in the UK/EU</b><span data-fr="Les données de classe sont supprimées 12 mois après la fin de la licence.">Class data is deleted 12 months after a licence ends, or sooner on request.</span></div></li>
+   <li><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="#9fd0ff"/><path d="M8 14l4 4 8-8" fill="none" stroke="#15123d" stroke-width="3"/></svg><div><b data-fr="Sans cookies de suivi">No tracking cookies</b><span data-fr="Statistiques de visite anonymes, sans bandeau de cookies.">Anonymous visit counts only, so no cookie banner.</span></div></li>
+  </ul>
+ </div>
+</section>
+
+<style>
+.contact{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:32px 56px}
+.contact .side{display:grid;gap:14px;align-content:start}
+.contact .side p{color:var(--mute)}
+form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 18px;background:var(--soft);border-radius:20px;padding:24px}
+label{display:grid;gap:6px;font-weight:700;font-size:15px}
+input,select,textarea{font:16px "Nunito Sans",sans-serif;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px;width:100%}
+textarea{min-height:110px;resize:vertical}
+.full{grid-column:1/-1}
+#sent{grid-column:1/-1;color:var(--mute);min-height:1.5em}
+@media(max-width:760px){.contact,form{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="contact">
+ <div class="wrap contact">
+  <div class="side">
+   <h2 data-fr="Commencez gratuitement ou demandez un devis">Start free, or ask for a quote</h2>
+   <p data-fr="Dites-nous qui vous êtes et ce dont votre école a besoin. Réponse sous deux jours ouvrés.">Tell us who you are and what your school needs. We reply within two working days.</p>
+   <p><span data-fr="Ou écrivez à">Or email</span> <a href="mailto:midnightsatellite.hello@gmail.com">midnightsatellite.hello@gmail.com</a></p>
+  </div>
+  <form id="f" novalidate>
+   <label for="name"><span data-fr="Nom">Your name</span><input id="name" autocomplete="name" required></label>
+   <label for="email"><span data-fr="E-mail professionnel">School email</span><input id="email" type="email" autocomplete="email" required></label>
+   <label for="school"><span data-fr="École">School</span><input id="school" required></label>
+   <label for="role"><span data-fr="Rôle">Role</span><select id="role"><option data-fr="Enseignant">Teacher</option><option data-fr="Responsable de sciences">Head of science</option><option data-fr="Direction / gestion">Business manager or head</option><option data-fr="Informatique">IT</option></select></label>
+   <label for="want" class="full"><span data-fr="Je souhaite">I'd like to</span><select id="want"><option data-fr="Commencer gratuitement">Start free as a teacher</option><option data-fr="Devenir école pilote">Become a pilot school</option><option data-fr="Recevoir un devis">Get a quote for a licence</option><option data-fr="Demander un projet sur mesure">Ask about bespoke work</option></select></label>
+   <label for="msg" class="full"><span data-fr="Message">Message</span><textarea id="msg"></textarea></label>
+   <button class="btn main" type="submit" data-fr="Envoyer">Send</button>
+   <p id="sent" role="status" aria-live="polite"></p>
+  </form>
+ </div>
+</section>
+
+<style>
+.foot{background:var(--night);color:#cfcaf7;padding-block:32px}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;font-size:15px}
+.foot nav{display:flex;flex-wrap:wrap;gap:8px 20px}
+</style>
+<footer class="band foot">
+ <div class="wrap">
+  <p data-fr="Space Explorer pour l'école, par Midnight Satellite">Space Explorer for Schools, by Midnight Satellite</p>
+  <nav aria-label="Footer"><a href="#schools" data-fr="Confidentialité">Privacy and safeguarding</a><a href="https://midnightsatellite.github.io/explorer/" data-fr="Pour les familles">For families</a><a href="https://www.youtube.com/@MidnightSatellite">YouTube</a></nav>
+ </div>
+</footer>
+
+<script>
+{
+  const seed0 = 7;
+  let s = seed0;
+  const rnd = () => (s = s * 16807 % 2147483647) / 2147483647;
+  const big = document.getElementById('stars');
+  big.innerHTML = Array.from({length: 70}, () => `<circle cx="${(rnd()*1200).toFixed(1)}" cy="${(rnd()*410).toFixed(1)}" r="${(rnd()*1.6+.4).toFixed(2)}" opacity="${(rnd()*.6+.3).toFixed(2)}"/>`).join('');
+  const tiny = document.getElementById('tiny');
+  tiny.innerHTML = Array.from({length: 60}, () => `<circle cx="${(250+rnd()*700).toFixed(1)}" cy="${(34+rnd()*356).toFixed(1)}" r="${(rnd()*1.1+.3).toFixed(2)}"/>`).join('');
+
+  const els = [...document.querySelectorAll('[data-fr]')];
+  els.forEach(e => { e.dataset.en = e.textContent; });
+  const setLang = l => {
+    els.forEach(e => { e.textContent = l === 'fr' ? e.dataset.fr : e.dataset.en; });
+    document.documentElement.lang = l;
+    document.getElementById('l-en').setAttribute('aria-pressed', l === 'en');
+    document.getElementById('l-fr').setAttribute('aria-pressed', l === 'fr');
+    try { localStorage.setItem('se-lang', l); } catch (e) {}
+  };
+  document.getElementById('l-en').addEventListener('click', () => setLang('en'));
+  document.getElementById('l-fr').addEventListener('click', () => setLang('fr'));
+  let saved = null;
+  try { saved = localStorage.getItem('se-lang'); } catch (e) {}
+  if (saved === 'fr') setLang('fr');
+
+  const form = document.getElementById('f');
+  const out = document.getElementById('sent');
+  form.addEventListener('submit', ev => {
+    ev.preventDefault();
+    const fr = document.documentElement.lang === 'fr';
+    const need = ['name', 'email', 'school'].filter(id => !document.getElementById(id).value.trim());
+    if (need.length) {
+      out.textContent = fr ? 'Merci de remplir votre nom, e-mail et école.' : 'Please fill in your name, email and school.';
+      document.getElementById(need[0]).focus();
+      return;
+    }
+    out.textContent = fr ? 'Aperçu : ce formulaire n’envoie rien pour l’instant. Il sera relié à Tally au lancement.' : 'Preview: this form does not send yet. It will be connected to Tally at launch.';
+  });
+}
+</script>
+</body>
+</html>
