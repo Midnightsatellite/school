@@ -34,7 +34,7 @@ p{margin:0}a{color:inherit}
 <body>
 
 <style>
-.top{position:sticky;top:0;z-index:5;background:var(--night);color:var(--star);padding:10px max(5vw,16px)}
+.top{position:sticky;top:0;z-index:5;background:#060a1a;border-bottom:1px solid #1a2148;color:var(--star);padding:10px max(5vw,16px)}
 .top .wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 .logo{display:flex;align-items:center;gap:10px;font:600 20px Fredoka,sans-serif;text-decoration:none;margin-right:auto}
 .nav{display:flex;gap:4px 18px;flex-wrap:wrap}.nav a{text-decoration:none;opacity:.85;padding:6px 0}.nav a:hover{opacity:1;text-decoration:underline}
@@ -59,17 +59,22 @@ p{margin:0}a{color:inherit}
 </header>
 
 <style>
-.hero{background:var(--night);color:var(--star);padding-bottom:0;position:relative;overflow:hidden}
+.hero{background:#060a1a;color:var(--star);padding-bottom:0;position:relative;overflow:hidden}
 .hero .wrap{display:grid;gap:28px}
 .hero h1{font-size:clamp(38px,5.6vw,64px);max-width:15ch}
 .lead{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px 48px;align-items:end}
 .lead p{font-size:19px;color:#d9d5ff;max-width:46ch}
 .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
 .hero .ghost{color:var(--star)}
-.scene{position:relative;height:clamp(300px,40vw,470px)}
-.scene svg{position:absolute;inset:0;width:100%;height:100%}
-.orb{transform-box:view-box;animation:spin linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
+.scene{position:relative;height:clamp(330px,44vw,560px);margin-inline:calc(-1*max(5vw,16px))}
+.scene svg{position:absolute;top:0;left:0;right:0;bottom:84px;width:100%;height:calc(100% - 84px)}
+.scene .planet{cursor:pointer}
+.scene .planet:hover circle:first-child,.scene .planet:focus circle:first-child{stroke:#fff;stroke-width:2}
+.astro{animation:bob 6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes bob{50%{transform:translateY(14px) rotate(4deg)}}
+.pill{position:absolute;left:max(5vw,16px);bottom:16px;display:flex;align-items:center;gap:10px 28px;flex-wrap:wrap;background:rgba(14,20,48,.85);border:1px solid #2c3566;border-radius:16px;padding:14px 20px;text-decoration:none;color:var(--star);max-width:calc(100% - 2*max(5vw,16px))}
+.pill .st{display:flex;align-items:center;gap:10px}.pill .dot{width:12px;height:12px;border-radius:50%;background:#3ddc97;flex:none}
+.pill b{color:#ffcf6e;font-weight:700}
 @media(max-width:700px){.lead{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band hero" id="home">
@@ -84,60 +89,38 @@ p{margin:0}a{color:inherit}
     </div>
    </div>
   </div>
-  <div class="scene" role="img" aria-label="A classroom whiteboard showing planets orbiting the Sun, next to a Planet Passport card with stamps">
-   <svg viewBox="0 0 1200 470" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <div class="scene">
+   <svg id="sky" viewBox="140 40 1010 400" preserveAspectRatio="xMidYMid meet" role="img" aria-label="The Solar System with the planets moving on their orbits around the glowing Sun, and an astronaut floating nearby">
     <defs>
-     <radialGradient id="sunG" cx=".4" cy=".4"><stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#ff8a5c"/></radialGradient>
-     <linearGradient id="scr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b0a26"/><stop offset="1" stop-color="#1c1856"/></linearGradient>
-     <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2570"/><stop offset="1" stop-color="#1d1a52"/></linearGradient>
-     <clipPath id="screenClip"><rect x="250" y="34" width="700" height="356" rx="10"/></clipPath>
+     <radialGradient id="glow"><stop offset="0" stop-color="#ffd27a" stop-opacity=".55"/><stop offset=".45" stop-color="#ffb84d" stop-opacity=".18"/><stop offset="1" stop-color="#ffb84d" stop-opacity="0"/></radialGradient>
+     <radialGradient id="sunG" cx=".42" cy=".4"><stop offset="0" stop-color="#fff3c4"/><stop offset=".55" stop-color="#ffcc55"/><stop offset="1" stop-color="#ff9d2e"/></radialGradient>
+     <radialGradient id="shade" cx=".35" cy=".32" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></radialGradient>
     </defs>
-    <rect y="420" width="1200" height="50" fill="url(#floor)"/>
     <g id="stars" fill="#f4f1ff"></g>
-    <!-- stand -->
-    <rect x="585" y="398" width="30" height="40" fill="#3a3590"/>
-    <rect x="500" y="432" width="200" height="12" rx="6" fill="#3a3590"/>
-    <ellipse cx="600" cy="452" rx="150" ry="9" fill="#100e33" opacity=".6"/>
-    <!-- board -->
-    <rect x="236" y="20" width="728" height="384" rx="18" fill="#cfd3ea"/>
-    <rect x="236" y="20" width="728" height="8" rx="4" fill="#ffffff" opacity=".6"/>
-    <rect x="250" y="34" width="700" height="356" rx="10" fill="url(#scr)"/>
-    <g clip-path="url(#screenClip)">
-     <g id="tiny" fill="#ffffff" opacity=".7"></g>
-     <g fill="none" stroke="#4b47a3" stroke-width="1.5">
-      <circle cx="600" cy="212" r="62"/><circle cx="600" cy="212" r="98"/><circle cx="600" cy="212" r="136"/><circle cx="600" cy="212" r="176"/><circle cx="600" cy="212" r="240"/>
-     </g>
-     <circle cx="600" cy="212" r="34" fill="url(#sunG)"/>
-     <circle cx="600" cy="212" r="46" fill="#ff8a5c" opacity=".15"/>
-     <g class="orb" style="transform-origin:600px 212px;animation-duration:9s"><circle cx="662" cy="212" r="7" fill="#b9b2a6"/></g>
-     <g class="orb" style="transform-origin:600px 212px;animation-duration:16s"><circle cx="600" cy="114" r="11" fill="#f2c98a"/></g>
-     <g class="orb" style="transform-origin:600px 212px;animation-duration:24s"><circle cx="464" cy="212" r="12" fill="#4aa3ff"/><path d="M458 206a8 8 0 0 1 10 2l-4 5z" fill="#4fd18b"/><circle cx="446" cy="200" r="3.5" fill="#d8d8e0"/></g>
-     <g class="orb" style="transform-origin:600px 212px;animation-duration:38s"><circle cx="600" cy="388" r="9" fill="#e5674a"/></g>
-     <g class="orb" style="transform-origin:600px 212px;animation-duration:70s"><circle cx="840" cy="212" r="22" fill="#e9b07a"/><path d="M820 206h40M822 216h36" stroke="#c98a55" stroke-width="3"/></g>
-     <!-- on-screen UI -->
-     <rect x="266" y="48" width="150" height="34" rx="17" fill="#ffffff" opacity=".12"/>
-     <circle cx="285" cy="65" r="7" fill="#9fd0ff"/>
-     <rect x="298" y="60" width="100" height="10" rx="5" fill="#ffffff" opacity=".5"/>
-     <rect x="826" y="342" width="110" height="34" rx="17" fill="#ff8a5c"/>
-     <rect x="846" y="354" width="70" height="10" rx="5" fill="#1d0f08" opacity=".6"/>
-    </g>
-    <!-- passport card -->
-    <g transform="rotate(6 1050 270)">
-     <rect x="972" y="150" width="170" height="236" rx="14" fill="#100e33" opacity=".45" transform="translate(8 10)"/>
-     <rect x="972" y="150" width="170" height="236" rx="14" fill="#ff8a5c"/>
-     <rect x="972" y="150" width="170" height="54" rx="14" fill="#e36e44"/>
-     <rect x="992" y="170" width="96" height="12" rx="6" fill="#fff3ea"/>
-     <g fill="none" stroke="#fff3ea" stroke-width="3">
-      <circle cx="1018" cy="240" r="22"/><circle cx="1096" cy="240" r="22"/><circle cx="1018" cy="306" r="22"/><circle cx="1096" cy="306" r="22" stroke-dasharray="6 6" opacity=".6"/>
-     </g>
-     <circle cx="1018" cy="240" r="11" fill="#4aa3ff"/><circle cx="1096" cy="240" r="11" fill="#e5674a"/><circle cx="1018" cy="306" r="11" fill="#e9b07a"/>
-     <rect x="992" y="350" width="70" height="10" rx="5" fill="#fff3ea" opacity=".8"/>
-    </g>
-    <!-- pupil desks -->
-    <g fill="#3a3590"><rect x="40" y="370" width="150" height="16" rx="6"/><rect x="58" y="386" width="10" height="40"/><rect x="162" y="386" width="10" height="40"/></g>
-    <g fill="#ffc65c"><rect x="70" y="342" width="56" height="28" rx="6"/></g>
-    <circle cx="98" cy="300" r="22" fill="#8a6bd8"/><rect x="76" y="320" width="44" height="22" rx="10" fill="#8a6bd8"/>
+    <g id="orbits" fill="none" stroke="#3a4170" stroke-opacity=".55" stroke-width="1.2"></g>
+    <circle cx="560" cy="235" r="120" fill="url(#glow)"/>
+    <circle cx="560" cy="235" r="34" fill="url(#sunG)"/>
+    <g id="planets"></g>
+    <g transform="translate(1060 70)"><g class="astro">
+     <ellipse cx="0" cy="98" rx="30" ry="6" fill="#000" opacity=".25"/>
+     <rect x="-30" y="34" width="60" height="50" rx="16" fill="#eef0fb"/>
+     <rect x="-34" y="40" width="10" height="34" rx="5" fill="#c9cde6"/>
+     <rect x="-14" y="52" width="28" height="16" rx="4" fill="#ffffff"/>
+     <circle cx="-7" cy="60" r="3" fill="#ff7a8a"/><circle cx="0" cy="60" r="3" fill="#ffd166"/><circle cx="7" cy="60" r="3" fill="#6fd3ff"/>
+     <rect x="-24" y="80" width="18" height="16" rx="6" fill="#dfe2f5"/><rect x="6" y="80" width="18" height="16" rx="6" fill="#dfe2f5"/>
+     <rect x="-26" y="92" width="22" height="8" rx="4" fill="#7c83b8"/><rect x="4" y="92" width="22" height="8" rx="4" fill="#7c83b8"/>
+     <path d="M28 44q16-6 18-24" stroke="#eef0fb" stroke-width="10" stroke-linecap="round" fill="none"/>
+     <circle cx="46" cy="18" r="7" fill="#ffffff"/>
+     <path d="M-28 46q-14 8-14 22" stroke="#eef0fb" stroke-width="10" stroke-linecap="round" fill="none"/>
+     <circle cx="-42" cy="70" r="7" fill="#ffffff"/>
+     <circle cx="0" cy="8" r="32" fill="#f4f5fd"/>
+     <rect x="-24" y="-12" width="48" height="36" rx="18" fill="#1b2a6b"/>
+     <path d="M-16 -4q8-8 22-6" stroke="#6f8cff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".7"/>
+     <circle cx="0" cy="-26" r="4" fill="#ff5d6c"/>
+    </g></g>
    </svg>
+   <a class="pill" href="https://midnightsatellite.github.io/space/"><span class="st"><span class="dot"></span><span data-fr="Les planètes bougent">The planets are moving</span></span><b data-fr="Touchez une planète pour y aller">Tap a planet to fly there</b></a>
+  </div>
   </div>
  </div>
 </section>
@@ -182,13 +165,13 @@ p{margin:0}a{color:inherit}
 </section>
 
 <style>
-.dark{background:var(--night);color:var(--star)}
+.dark{background:#060a1a;color:var(--star)}
 .packs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:32px}
-.pack{background:var(--night2);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
-.pack svg{display:block;width:100%;height:130px}
+.pack{background:#0e1430;border:1px solid #232c5c;border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.pack svg{display:block;width:100%;height:150px;background:#060a1a;border-bottom:1px solid #232c5c}
 .pack div{padding:18px 20px 22px;display:grid;gap:8px}
 .pack p{color:#cfcaf7}
-.tag{justify-self:start;font-size:14px;font-weight:700;background:#33307a;border-radius:999px;padding:3px 10px}
+.tag{justify-self:start;font-size:14px;font-weight:700;background:#222b5a;border-radius:999px;padding:3px 10px}
 .tag.free{background:var(--sun);color:#1d0f08}
 .dark .intro p{color:#cfcaf7}
 @media(max-width:1000px){.packs{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -201,10 +184,10 @@ p{margin:0}a{color:inherit}
    <p data-fr="Chaque séquence contient une fiche de préparation, des diapositives, une fiche élève et un quiz Passeport, en anglais et en français.">Each pack has a lesson plan, slides, a pupil worksheet and a Planet Passport quiz, in English and French.</p>
   </div>
   <div class="packs">
-   <article class="pack"><svg viewBox="0 0 300 130" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="130" fill="#0b0a26"/><circle cx="60" cy="65" r="26" fill="#ff8a5c"/><circle cx="130" cy="65" r="8" fill="#4aa3ff"/><circle cx="175" cy="65" r="6" fill="#e5674a"/><circle cx="235" cy="65" r="18" fill="#e9b07a"/></svg><div><span class="tag free" data-fr="Exemple gratuit">Free sample</span><h3 data-fr="Le Système solaire">The Solar System</h3><p data-fr="Ordre et taille des planètes, ce qu'est une orbite.">Planet order and size, and what an orbit is.</p></div></article>
-   <article class="pack"><svg viewBox="0 0 300 130" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="130" fill="#0b0a26"/><circle cx="50" cy="65" r="20" fill="#e8e6f5"/><path d="M110 45a20 20 0 0 1 0 40a14 20 0 0 0 0-40z" fill="#e8e6f5"/><path d="M150 45a20 20 0 0 1 0 40z" fill="#e8e6f5"/><circle cx="230" cy="65" r="20" fill="none" stroke="#e8e6f5" stroke-width="3"/></svg><div><span class="tag">Classroom</span><h3 data-fr="Les phases de la Lune">Moon phases</h3><p data-fr="Pourquoi la forme de la Lune change sur un mois.">Why the Moon's shape changes over a month.</p></div></article>
-   <article class="pack"><svg viewBox="0 0 300 130" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="150" height="130" fill="#9fd0ff"/><rect x="150" width="150" height="130" fill="#0b0a26"/><circle cx="150" cy="65" r="34" fill="#4aa3ff"/><path d="M150 31a34 34 0 0 1 0 68z" fill="#1c3f7a"/><circle cx="50" cy="40" r="16" fill="#ffc65c"/></svg><div><span class="tag">Classroom</span><h3 data-fr="Le jour et la nuit">Day and night</h3><p data-fr="La rotation de la Terre, les fuseaux horaires.">Earth's spin, sunrise and time zones.</p></div></article>
-   <article class="pack"><svg viewBox="0 0 300 130" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="130" fill="#0b0a26"/><ellipse cx="150" cy="65" rx="110" ry="30" fill="#8a6bd8" opacity=".35" transform="rotate(-12 150 65)"/><ellipse cx="150" cy="65" rx="60" ry="14" fill="#c9b8ff" opacity=".6" transform="rotate(-12 150 65)"/><circle cx="150" cy="65" r="9" fill="#fff6d8"/></svg><div><span class="tag">Classroom</span><h3 data-fr="Étoiles et galaxies">Stars and galaxies</h3><p data-fr="La Voie lactée, la lumière et les distances.">The Milky Way, starlight and huge distances.</p></div></article>
+   <article class="pack"><svg class="art" data-art="solar" viewBox="0 0 300 140" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect width="300" height="140" fill="#060a1a"/></svg><div><span class="tag free" data-fr="Exemple gratuit">Free sample</span><h3 data-fr="Le Système solaire">The Solar System</h3><p data-fr="Ordre et taille des planètes, ce qu'est une orbite.">Planet order and size, and what an orbit is.</p></div></article>
+   <article class="pack"><svg class="art" data-art="moon" viewBox="0 0 300 140" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect width="300" height="140" fill="#060a1a"/></svg><div><span class="tag">Classroom</span><h3 data-fr="Les phases de la Lune">Moon phases</h3><p data-fr="Pourquoi la forme de la Lune change sur un mois.">Why the Moon's shape changes over a month.</p></div></article>
+   <article class="pack"><svg class="art" data-art="day" viewBox="0 0 300 140" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect width="300" height="140" fill="#060a1a"/></svg><div><span class="tag">Classroom</span><h3 data-fr="Le jour et la nuit">Day and night</h3><p data-fr="La rotation de la Terre, les fuseaux horaires.">Earth's spin, sunrise and time zones.</p></div></article>
+   <article class="pack"><svg class="art" data-art="galaxy" viewBox="0 0 300 140" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect width="300" height="140" fill="#060a1a"/></svg><div><span class="tag">Classroom</span><h3 data-fr="Étoiles et galaxies">Stars and galaxies</h3><p data-fr="La Voie lactée, la lumière et les distances.">The Milky Way, starlight and huge distances.</p></div></article>
   </div>
  </div>
 </section>
@@ -341,9 +324,72 @@ textarea{min-height:110px;resize:vertical}
   let s = seed0;
   const rnd = () => (s = s * 16807 % 2147483647) / 2147483647;
   const big = document.getElementById('stars');
-  big.innerHTML = Array.from({length: 70}, () => `<circle cx="${(rnd()*1200).toFixed(1)}" cy="${(rnd()*410).toFixed(1)}" r="${(rnd()*1.6+.4).toFixed(2)}" opacity="${(rnd()*.6+.3).toFixed(2)}"/>`).join('');
-  const tiny = document.getElementById('tiny');
-  tiny.innerHTML = Array.from({length: 60}, () => `<circle cx="${(250+rnd()*700).toFixed(1)}" cy="${(34+rnd()*356).toFixed(1)}" r="${(rnd()*1.1+.3).toFixed(2)}"/>`).join('');
+  big.innerHTML = Array.from({length: 110}, () => `<circle cx="${(rnd()*1200).toFixed(1)}" cy="${(rnd()*470).toFixed(1)}" r="${(rnd()*1.3+.3).toFixed(2)}" opacity="${(rnd()*.6+.25).toFixed(2)}"/>`).join('');
+  const cx = 560, cy = 235, tilt = 0.42;
+  const planets = [
+    {n:'Mercury', a:70, r:5, c:'#9d9a94', p:9},
+    {n:'Venus', a:100, r:8, c:'#d9b77a', p:16},
+    {n:'Earth', a:135, r:9, c:'#3f7fe0', p:24},
+    {n:'Mars', a:170, r:7, c:'#d4573a', p:38},
+    {n:'Jupiter', a:228, r:20, c:'#c99a72', p:70},
+    {n:'Saturn', a:278, r:15, c:'#d9b46e', p:95, ring:true},
+    {n:'Uranus', a:322, r:11, c:'#6cc7d4', p:130},
+    {n:'Neptune', a:362, r:11, c:'#3d5fd9', p:170}
+  ];
+  document.getElementById('orbits').innerHTML = planets.map(o => `<ellipse cx="${cx}" cy="${cy}" rx="${o.a}" ry="${(o.a*tilt).toFixed(1)}"/>`).join('');
+  const pg = document.getElementById('planets');
+  pg.innerHTML = planets.map((o, i) => `<a class="planet" href="https://midnightsatellite.github.io/space/" aria-label="${o.n}"><g id="pl${i}"><circle r="${o.r}" fill="${o.c}"/><circle r="${o.r}" fill="url(#shade)"/>${o.ring ? `<ellipse rx="${o.r*2.1}" ry="${o.r*.62}" fill="none" stroke="#e7c98a" stroke-width="4" transform="rotate(-14)"/><ellipse rx="${o.r*2.1}" ry="${o.r*.62}" fill="none" stroke="#a8874f" stroke-width="1.5" transform="rotate(-14)"/>` : ''}</g></a>`).join('');
+  const nodes = planets.map((o, i) => document.getElementById('pl' + i));
+  const start0 = planets.map((o, i) => i * 2.1 + 0.6);
+  const place = t => {
+    planets.forEach((o, i) => {
+      const ang = start0[i] + t / o.p * 0.6;
+      const x = cx + o.a * Math.cos(ang), y = cy + o.a * tilt * Math.sin(ang);
+      nodes[i].setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)})`);
+    });
+  };
+  const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  place(0);
+  if (!still) {
+    const t0 = performance.now();
+    const tick = now => { place((now - t0) / 1000); requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  }
+
+
+  const starField = (n, w, h) => Array.from({length: n}, () => `<circle cx="${(rnd()*w).toFixed(1)}" cy="${(rnd()*h).toFixed(1)}" r="${(rnd()*.9+.25).toFixed(2)}" fill="#f4f1ff" opacity="${(rnd()*.6+.25).toFixed(2)}"/>`).join('');
+  const ball = (id, x, y, r, c) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/><circle cx="${x}" cy="${y}" r="${r}" fill="url(#${id}-sh)"/>`;
+  const shadeDef = id => `<radialGradient id="${id}-sh" cx=".35" cy=".32" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></radialGradient>`;
+  const glowDef = (id, c) => `<radialGradient id="${id}-gl"><stop offset="0" stop-color="${c}" stop-opacity=".6"/><stop offset=".5" stop-color="${c}" stop-opacity=".15"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient><radialGradient id="${id}-sun" cx=".42" cy=".4"><stop offset="0" stop-color="#fff3c4"/><stop offset=".55" stop-color="#ffcc55"/><stop offset="1" stop-color="#ff9d2e"/></radialGradient>`;
+  const moonPath = (cx, cy, r, k) => {
+    const rx = (r * Math.abs(1 - 2 * k)).toFixed(2), sw = k < .5 ? 0 : 1;
+    return `M${cx} ${cy - r}A${r} ${r} 0 0 1 ${cx} ${cy + r}A${rx} ${r} 0 0 ${sw} ${cx} ${cy - r}z`;
+  };
+  const art = {
+    solar: id => {
+      const orb = [70, 105, 140, 180, 225].map(a => `<ellipse cx="18" cy="78" rx="${a + 20}" ry="${(a + 20) * .34}" fill="none" stroke="#3a4170" stroke-opacity=".6"/>`).join('');
+      return `<defs>${shadeDef(id)}${glowDef(id, '#ffc35c')}</defs>${starField(40, 300, 140)}${orb}<circle cx="18" cy="78" r="70" fill="url(#${id}-gl)"/><circle cx="18" cy="78" r="30" fill="url(#${id}-sun)"/>${ball(id, 82, 92, 4, '#9d9a94')}${ball(id, 118, 64, 6, '#d9b77a')}${ball(id, 150, 101, 7, '#3f7fe0')}${ball(id, 190, 62, 5.5, '#d4573a')}${ball(id, 232, 96, 14, '#c99a72')}<ellipse cx="275" cy="56" rx="22" ry="6.5" fill="none" stroke="#e7c98a" stroke-width="3" transform="rotate(-14 275 56)"/>${ball(id, 275, 56, 10, '#d9b46e')}`;
+    },
+    moon: id => {
+      const ks = [.12, .32, .5, .72, 1], xs = [38, 94, 150, 206, 262];
+      const moons = ks.map((k, i) => `<circle cx="${xs[i]}" cy="72" r="22" fill="#1b2140"/><path d="${moonPath(xs[i], 72, 22, k)}" fill="#e8e6f2"/><circle cx="${xs[i]}" cy="72" r="22" fill="url(#${id}-sh)"/>`).join('');
+      return `<defs>${shadeDef(id)}</defs>${starField(45, 300, 140)}<path d="M10 116H290" stroke="#3a4170" stroke-dasharray="3 5"/>${moons}`;
+    },
+    day: id => `<defs>${shadeDef(id)}${glowDef(id, '#ffc35c')}<linearGradient id="${id}-night" x1="0" x2="1"><stop offset=".42" stop-color="#030614" stop-opacity="0"/><stop offset=".56" stop-color="#030614" stop-opacity=".82"/></linearGradient><clipPath id="${id}-c"><circle cx="170" cy="74" r="52"/></clipPath></defs>${starField(40, 300, 140)}<circle cx="0" cy="40" r="90" fill="url(#${id}-gl)"/><circle cx="0" cy="40" r="26" fill="url(#${id}-sun)"/><g clip-path="url(#${id}-c)"><circle cx="170" cy="74" r="52" fill="#2f6fd6"/><path d="M128 50q18-14 34-4t10 20q-12 6-22 0t-22-16zM176 82q20-8 36 2t-6 26q-16 4-24-8t-6-20zM190 34q12-4 22 6l-8 6q-8-2-14-12z" fill="#4fbf7a"/><circle cx="170" cy="74" r="52" fill="url(#${id}-night)"/><g fill="#ffd27a">${[[196,92],[204,98],[198,104],[210,88],[214,60],[220,66]].map(([x,y]) => `<circle cx="${x}" cy="${y}" r="1.2"/>`).join('')}</g><circle cx="170" cy="74" r="52" fill="url(#${id}-sh)"/></g><circle cx="170" cy="74" r="52" fill="none" stroke="#9fd0ff" stroke-opacity=".5" stroke-width="2"/>`,
+    galaxy: id => {
+      let arms = '';
+      for (let arm = 0; arm < 2; arm++) for (let i = 0; i < 70; i++) {
+        const t = i / 70 * 4.2, r = 8 + t * 22, ang = t + arm * Math.PI + (rnd() - .5) * .35;
+        const x = 150 + r * Math.cos(ang), y = 70 + r * Math.sin(ang) * .38;
+        arms += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(rnd() * 1.3 + .5).toFixed(2)}" fill="${rnd() > .7 ? '#ffd6f0' : '#c9d6ff'}" opacity="${(.9 - t / 6).toFixed(2)}"/>`;
+      }
+      return `<defs><radialGradient id="${id}-core"><stop offset="0" stop-color="#fff6d8"/><stop offset=".25" stop-color="#ffd9a0" stop-opacity=".8"/><stop offset="1" stop-color="#8a6bd8" stop-opacity="0"/></radialGradient><radialGradient id="${id}-disc"><stop offset="0" stop-color="#8a6bd8" stop-opacity=".45"/><stop offset="1" stop-color="#3b4bb0" stop-opacity="0"/></radialGradient></defs>${starField(55, 300, 140)}<g transform="rotate(-12 150 70)"><ellipse cx="150" cy="70" rx="125" ry="46" fill="url(#${id}-disc)"/>${arms}<ellipse cx="150" cy="70" rx="40" ry="20" fill="url(#${id}-core)"/></g>`;
+    }
+  };
+  document.querySelectorAll('svg.art').forEach((el, i) => {
+    const f = art[el.dataset.art];
+    if (f) el.insertAdjacentHTML('beforeend', f('a' + i));
+  });
 
   const els = [...document.querySelectorAll('[data-fr]')];
   els.forEach(e => { e.dataset.en = e.textContent; });
