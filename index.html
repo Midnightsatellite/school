@@ -331,13 +331,17 @@ textarea{min-height:110px;resize:vertical}
    <p data-fr="Dites-nous qui vous êtes et ce dont votre école a besoin. Réponse sous deux jours ouvrés.">Tell us who you are and what your school needs. We reply within two working days.</p>
    <p><span data-fr="Ou écrivez à">Or email</span> <a href="mailto:midnightsatellite.hello@gmail.com">midnightsatellite.hello@gmail.com</a></p>
   </div>
-  <form id="f" novalidate>
-   <label for="name"><span data-fr="Nom">Your name</span><input id="name" autocomplete="name" required></label>
-   <label for="email"><span data-fr="E-mail professionnel">School email</span><input id="email" type="email" autocomplete="email" required></label>
-   <label for="school"><span data-fr="École">School</span><input id="school" required></label>
-   <label for="role"><span data-fr="Rôle">Role</span><select id="role"><option data-fr="Enseignant">Teacher</option><option data-fr="Responsable de sciences">Head of science</option><option data-fr="Direction / gestion">Business manager or head</option><option data-fr="Informatique">IT</option></select></label>
-   <label for="want" class="full"><span data-fr="Je souhaite">I'd like to</span><select id="want"><option data-fr="Commencer gratuitement">Start free as a teacher</option><option data-fr="Devenir école pilote">Become a pilot school</option><option data-fr="Recevoir un devis">Get a quote for a licence</option><option data-fr="Demander un projet sur mesure">Ask about bespoke work</option></select></label>
-   <label for="msg" class="full"><span data-fr="Message">Message</span><textarea id="msg"></textarea></label>
+  <form id="f" action="https://formsubmit.co/midnightsatellite.hello@gmail.com" method="POST" novalidate>
+   <input type="hidden" name="_subject" value="New enquiry from Space Explorer for Schools">
+   <input type="hidden" name="_next" value="https://midnightsatellite.github.io/school/#thanks">
+   <input type="hidden" name="_template" value="table">
+   <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+   <label for="name"><span data-fr="Nom">Your name</span><input id="name" name="Name" autocomplete="name" required></label>
+   <label for="email"><span data-fr="E-mail professionnel">School email</span><input id="email" name="Email" type="email" autocomplete="email" required></label>
+   <label for="school"><span data-fr="École">School</span><input id="school" name="School" required></label>
+   <label for="role"><span data-fr="Rôle">Role</span><select id="role" name="Role"><option data-fr="Enseignant">Teacher</option><option data-fr="Responsable de sciences">Head of science</option><option data-fr="Direction / gestion">Business manager or head</option><option data-fr="Informatique">IT</option></select></label>
+   <label for="want" class="full"><span data-fr="Je souhaite">I'd like to</span><select id="want" name="Request"><option data-fr="Commencer gratuitement">Start free as a teacher</option><option data-fr="Devenir école pilote">Become a pilot school</option><option data-fr="Recevoir un devis">Get a quote for a licence</option><option data-fr="Demander un projet sur mesure">Ask about bespoke work</option></select></label>
+   <label for="msg" class="full"><span data-fr="Message">Message</span><textarea id="msg" name="Message"></textarea></label>
    <button class="btn main" type="submit" data-fr="Envoyer">Send</button>
    <p id="sent" role="status" aria-live="polite"></p>
   </form>
@@ -470,16 +474,20 @@ textarea{min-height:110px;resize:vertical}
   const form = document.getElementById('f');
   const out = document.getElementById('sent');
   form.addEventListener('submit', ev => {
-    ev.preventDefault();
     const fr = document.documentElement.lang === 'fr';
     const need = ['name', 'email', 'school'].filter(id => !document.getElementById(id).value.trim());
     if (need.length) {
+      ev.preventDefault();
       out.textContent = fr ? 'Merci de remplir votre nom, e-mail et école.' : 'Please fill in your name, email and school.';
       document.getElementById(need[0]).focus();
       return;
     }
-    out.textContent = fr ? 'Aperçu : ce formulaire n’envoie rien pour l’instant. Il sera relié à Tally au lancement.' : 'Preview: this form does not send yet. It will be connected to Tally at launch.';
+    out.textContent = fr ? 'Envoi en cours…' : 'Sending…';
   });
+  if (location.hash === '#thanks') {
+    out.textContent = document.documentElement.lang === 'fr' ? 'Merci ! Votre message est bien envoyé. Réponse sous deux jours ouvrés.' : 'Thank you! Your message has been sent. We reply within two working days.';
+    document.getElementById('contact').scrollIntoView();
+  }
 }
 </script>
 </body>
