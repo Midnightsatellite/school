@@ -350,6 +350,7 @@ textarea{min-height:110px;resize:vertical}
    <label for="want" class="full"><span data-fr="Je souhaite">I'd like to</span><select id="want" name="Request"><option data-fr="Commencer gratuitement">Start free as a teacher</option><option data-fr="Devenir école pilote">Become a pilot school</option><option data-fr="Recevoir un devis">Get a quote for a licence</option><option data-fr="Demander un projet sur mesure">Ask about bespoke work</option></select></label>
    <label for="msg" class="full"><span data-fr="Message">Message</span><textarea id="msg" name="Message"></textarea></label>
    <button class="btn main" type="submit" data-fr="Envoyer">Send</button>
+   <p class="full" style="font-size:13px;color:var(--mute);margin:0" data-fr="Nous utilisons vos coordonnées uniquement pour vous répondre. Vous recevrez une confirmation par e-mail.">We only use your details to reply to you. You'll get a confirmation email straight away.</p>
    <p id="sent" role="status" aria-live="polite"></p>
   </form>
  </div>
@@ -480,6 +481,8 @@ textarea{min-height:110px;resize:vertical}
 
   const form = document.getElementById('f');
   const out = document.getElementById('sent');
+  // Enquiries go to the Google Sheet robot (Apps Script), which saves them and emails an automatic reply.
+  const ROBOT = 'https://script.google.com/macros/s/AKfycbzQwrSpvNEjwExGR2fdVOekHtDU-Jk492kX6RyDxzLyzRnIXU3DDQgjvPF3EoWWUAnB/exec';
   form.addEventListener('submit', ev => {
     const fr = document.documentElement.lang === 'fr';
     const need = ['name', 'email', 'school'].filter(id => !document.getElementById(id).value.trim());
@@ -489,7 +492,22 @@ textarea{min-height:110px;resize:vertical}
       document.getElementById(need[0]).focus();
       return;
     }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(document.getElementById('email').value.trim())) {
+      ev.preventDefault(); out.textContent = fr ? 'Cette adresse e-mail ne semble pas complète.' : 'That email address does not look complete.';
+      document.getElementById('email').focus(); return;
+    }
     out.textContent = fr ? 'Envoi en cours…' : 'Sending…';
+    if (!ROBOT.startsWith('https://script.google.com/')) return;   // robot not set up yet: the old email service is used
+    ev.preventDefault();
+    const btn = form.querySelector('button[type=submit]'); btn.disabled = true;
+    const data = new URLSearchParams(new FormData(form)); data.set('Lang', fr ? 'fr' : 'en');
+    if (window.goatcounter?.count) goatcounter.count({ path: 'school-form-sent', title: 'School form sent', event: true });
+    fetch(ROBOT, { method: 'POST', mode: 'no-cors', body: data }).then(() => {
+      form.reset();
+      out.textContent = fr ? 'Merci ! Votre message est bien envoyé. Un e-mail de confirmation arrive dans votre boîte (pensez aux indésirables).' : 'Thank you! Your message has been sent. A confirmation email is on its way (check your spam folder too).';
+    }).catch(() => {
+      out.innerHTML = fr ? 'Oups, l\'envoi a échoué. Écrivez-nous à <a href="mailto:midnightsatellite.hello@gmail.com">midnightsatellite.hello@gmail.com</a>.' : 'Oops, that did not send. Please email <a href="mailto:midnightsatellite.hello@gmail.com">midnightsatellite.hello@gmail.com</a>.';
+    }).finally(() => { btn.disabled = false; });
   });
   if (location.hash === '#thanks') {
     out.textContent = document.documentElement.lang === 'fr' ? 'Merci ! Votre message est bien envoyé. Réponse sous deux jours ouvrés.' : 'Thank you! Your message has been sent. We reply within two working days.';
