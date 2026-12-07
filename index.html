@@ -329,6 +329,20 @@ input,select,textarea{font:16px "Nunito Sans",sans-serif;padding:12px 14px;borde
 textarea{min-height:110px;resize:vertical}
 .full{grid-column:1/-1}
 #sent{grid-column:1/-1;color:var(--mute);min-height:1.5em}
+#done{display:none;background:var(--soft);border-radius:20px;padding:32px 28px;text-align:center;position:relative;overflow:hidden}
+#done.show{display:block;animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.9);opacity:0}to{transform:none;opacity:1}}
+#done .rocket{font-size:56px;display:inline-block;animation:lift 1.6s ease-in-out infinite alternate}
+@keyframes lift{from{transform:translateY(4px) rotate(-8deg)}to{transform:translateY(-8px) rotate(4deg)}}
+#done h3{font:600 28px Fredoka,sans-serif;margin:8px 0 4px}
+#done .steps{list-style:none;padding:0;margin:20px auto;max-width:400px;text-align:left;display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:10px;counter-reset:none}
+#done .steps li{width:auto!important;min-width:0}
+#done .steps li::before{content:none!important;display:none!important}
+#done .steps li{display:flex;gap:12px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+#done .steps b{flex:none;width:28px;height:28px;border-radius:50%;background:var(--sun);color:#1d0f08;display:grid;place-items:center;font-size:14px}
+#done .again{background:none;border:0;color:var(--mute);text-decoration:underline;cursor:pointer;font:inherit;margin-top:14px}
+@media(prefers-reduced-motion:reduce){#done.show,#done .rocket{animation:none}}
+
 @media(max-width:760px){.contact,form{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band" id="contact">
@@ -353,6 +367,18 @@ textarea{min-height:110px;resize:vertical}
    <p class="full" style="font-size:13px;color:var(--mute);margin:0" data-fr="Nous utilisons vos coordonnées uniquement pour vous répondre. Vous recevrez une confirmation par e-mail.">We only use your details to reply to you. You'll get a confirmation email straight away.</p>
    <p id="sent" role="status" aria-live="polite"></p>
   </form>
+  <div id="done" role="status" aria-live="polite" tabindex="-1">
+   <span class="rocket" aria-hidden="true">🚀</span>
+   <h3 id="doneTitle">Message received!</h3>
+   <p id="doneSub" style="color:var(--mute);margin:0">Your message is on its way to our team.</p>
+   <ol class="steps">
+    <li><b>1</b><span id="d1">A confirmation email is landing in your inbox now (have a look in spam too).</span></li>
+    <li><b>2</b><span id="d2">A real person replies within two working days.</span></li>
+    <li><b>3</b><span id="d3">Meanwhile, try Space Explorer on your board. It's free!</span></li>
+   </ol>
+   <a class="btn main" id="doneGo" href="https://midnightsatellite.github.io/space/?ref=school-thanks" target="_blank" rel="noopener">🪐 Open the 3D explorer</a><br>
+   <button class="again" id="doneAgain" type="button">Send another message</button>
+  </div>
  </div>
 </section>
 
@@ -502,13 +528,24 @@ textarea{min-height:110px;resize:vertical}
     const btn = form.querySelector('button[type=submit]'); btn.disabled = true;
     const data = new URLSearchParams(new FormData(form)); data.set('Lang', fr ? 'fr' : 'en');
     if (window.goatcounter?.count) goatcounter.count({ path: 'school-form-sent', title: 'School form sent', event: true });
+    const first = (document.getElementById('name').value.trim().split(/\s+/)[0] || '').slice(0, 30);
     fetch(ROBOT, { method: 'POST', mode: 'no-cors', body: data }).then(() => {
-      form.reset();
-      out.textContent = fr ? 'Merci ! Votre message est bien envoyé. Un e-mail de confirmation arrive dans votre boîte (pensez aux indésirables).' : 'Thank you! Your message has been sent. A confirmation email is on its way (check your spam folder too).';
+      form.reset(); out.textContent = '';
+      const T = fr ? ['Message bien reçu' + (first ? ', ' + first : '') + ' !', 'Votre message est en route vers notre équipe.',
+          'Un e-mail de confirmation arrive dans votre boîte (pensez à regarder dans les indésirables).', 'Une vraie personne vous répond sous deux jours ouvrés.',
+          'En attendant, essayez Space Explorer sur votre tableau. C\'est gratuit !', '🪐 Ouvrir l\'explorateur 3D', 'Envoyer un autre message']
+        : ['Message received' + (first ? ', ' + first : '') + '!', 'Your message is on its way to our team.',
+          'A confirmation email is landing in your inbox now (have a look in spam too).', 'A real person replies within two working days.',
+          'Meanwhile, try Space Explorer on your board. It\'s free!', '🪐 Open the 3D explorer', 'Send another message'];
+      ['doneTitle', 'doneSub', 'd1', 'd2', 'd3', 'doneGo', 'doneAgain'].forEach((id, i) => document.getElementById(id).textContent = T[i]);
+      if (fr) document.getElementById('doneGo').href += '&lang=fr';
+      form.style.display = 'none'; const dn = document.getElementById('done'); dn.classList.add('show'); dn.focus({ preventScroll: true });
+      dn.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }).catch(() => {
       out.innerHTML = fr ? 'Oups, l\'envoi a échoué. Écrivez-nous à <a href="mailto:midnightsatellite.hello@gmail.com">midnightsatellite.hello@gmail.com</a>.' : 'Oops, that did not send. Please email <a href="mailto:midnightsatellite.hello@gmail.com">midnightsatellite.hello@gmail.com</a>.';
     }).finally(() => { btn.disabled = false; });
   });
+  document.getElementById('doneAgain').addEventListener('click', () => { document.getElementById('done').classList.remove('show'); form.style.display = ''; document.getElementById('name').focus(); });
   if (location.hash === '#thanks') {
     out.textContent = document.documentElement.lang === 'fr' ? 'Merci ! Votre message est bien envoyé. Réponse sous deux jours ouvrés.' : 'Thank you! Your message has been sent. We reply within two working days.';
     document.getElementById('contact').scrollIntoView();
